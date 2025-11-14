@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Portal</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
+  header { background: #1e88e5; padding: 15px; color: white; text-align: center; }
+  nav { background: #0d47a1; padding: 10px; }
+  nav a { color: white; margin: 15px; text-decoration: none; font-size: 18px; }
+  nav a:hover { text-decoration: underline; }
+  section { padding: 20px; }
+  .container { background: white; padding: 20px; max-width: 500px; margin: auto; border-radius: 10px; }
+  input, textarea { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+  button { padding: 10px 20px; background: #1e88e5; color: white; border: none; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #1565c0; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .card { background: white; padding: 15px; border-radius: 10px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+  .card img { width: 100%; border-radius: 10px; }
+  .card button { margin-top: 10px; background: #0d47a1; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My E-Commerce Portal</h1>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#products">Product Items</a>
+  <a href="#contact">Contact Us</a>
+  <a href="#about">About Us</a>
+  <a href="#register">Register</a>
+  <a href="#login">Login</a>
+</nav>
+
+<section id="home">
+  <h2>Welcome to Our E-Commerce Website</h2>
+  <p>Shop the best products at unbeatable prices!</p>
+</section>
+
+<section id="products">
+  <h2>Products</h2>
+  <div class="product-grid">
+    <div class="card">
+      <img src="https://via.placeholder.com/200" alt="Product 1">
+      <h3>Smartphone</h3>
+      <p>₹14,999</p>
+      <button>Add to Cart</button>
+    </div>
+    <div class="card">
+      <img src="https://via.placeholder.com/200" alt="Product 2">
+      <h3>Laptop</h3>
+      <p>₹45,999</p>
+      <button>Add to Cart</button>
+    </div>
+    <div class="card">
+      <img src="https://via.placeholder.com/200" alt="Product 3">
+      <h3>Headphones</h3>
+      <p>₹1,999</p>
+      <button>Add to Cart</button>
+    </div>
+    <div class="card">
+      <img src="https://via.placeholder.com/200" alt="Product 4">
+      <h3>Smart Watch</h3>
+      <p>₹2,499</p>
+      <button>Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<section id="register">
+  <h2>User Registration</h2>
+  <div class="container">
+    <input type="text" id="regName" placeholder="Enter Name">
+    <input type="email" id="regEmail" placeholder="Enter Email">
+    <input type="password" id="regPass" placeholder="Enter Password">
+    <button onclick="register()">Register</button>
+    <p id="regMsg"></p>
+  </div>
+</section>
+
+<section id="login">
+  <h2>User Login</h2>
+  <div class="container">
+    <input type="email" id="loginEmail" placeholder="Enter Email">
+    <input type="password" id="loginPass" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+    <p id="loginMsg"></p>
+  </div>
+</section>
+
+<section id="orders">
+  <h2>Your Orders</h2>
+  <p>No orders yet.</p>
+</section>
+
+<section id="wishlist">
+  <h2>Your Wishlist</h2>
+  <p>Your wishlist is empty.</p>
+</section>
+
+<section id="reviews">
+  <h2>Comments & Reviews</h2>
+  <textarea placeholder="Write your review..."></textarea>
+  <button>Submit</button>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: support@ecommerce.com</p>
+  <p>Phone: +91 9876543210</p>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>We provide the best online shopping experience with quality products and excellent customer support.</p>
+</section>
+
+<script>
+  function register() {
+    let name = document.getElementById('regName').value;
+    let email = document.getElementById('regEmail').value;
+    let pass = document.getElementById('regPass').value;
+    
+    if (!name || !email || !pass) {
+      document.getElementById('regMsg').innerText = "All fields are required!";
+      document.getElementById('regMsg').style.color = 'red';
+      return;
+    }
+
+    document.getElementById('regMsg').innerText = "Registration Successful!";
+    document.getElementById('regMsg').style.color = 'green';
+  }
+
+  function login() {
+    let email = document.getElementById('loginEmail').value;
+    let pass = document.getElementById('loginPass').value;
+
+    if (!email || !pass) {
+      document.getElementById('loginMsg').innerText = "Please enter both email and password!";
+      document.getElementById('loginMsg').style.color = 'red';
+      return;
+    }
+
+    document.getElementById('loginMsg').innerText = "Login Successful!";
+    document.getElementById('loginMsg').style.color = 'green';
+  }
+</script>
+
+</body>
+<!-- GitHub Project Structure
+📁 ecommerce-portal/
+ ├── index.html
+ ├── /css
+ │     └── style.css
+ ├── /js
+ │     └── script.js
+ ├── /images
+ │     └── product images...
+ └── README.md
+-->
+</html>
